@@ -1,0 +1,53 @@
+.title {
+  font: 600 20px/1.2 system-ui
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0
+}
+
+.drop {
+  border: 2px dashed #aaa;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  margin: 8px 0
+}
+
+.card {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  align-items: center
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0
+}
+
+img {
+  max-height: 120px;
+  border-radius: 8px
+}
+
+textarea {
+  width: 100%;
+  height: 160px
+}
+
+small {
+  color: #666
+}

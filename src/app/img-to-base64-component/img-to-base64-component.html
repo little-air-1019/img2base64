@@ -1,0 +1,33 @@
+ <h2 class="title">圖片 → Base64（本機端）</h2>
+
+  <div class="toolbar">
+    <input type="file" accept="image/*" multiple (change)="onFiles($event)" />
+    <label>輸出格式：
+      <select [(ngModel)]="fmt">
+        <option value="source">維持原圖</option>
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPEG</option>
+        <option value="image/webp">WEBP</option>
+      </select>
+    </label>
+    <label>最大邊長(px)：<input type="number" [(ngModel)]="maxSide" min="0" /></label>
+    <label>品質(0-1)：<input type="number" step="0.05" min="0" max="1" [(ngModel)]="quality" /></label>
+    <label><input type="checkbox" [(ngModel)]="stripPrefix" /> 去掉 data: 前綴</label>
+  </div>
+
+  <div class="drop" (dragenter)="stop($event)" (dragover)="stop($event)" (dragleave)="stop($event)" (drop)="onDrop($event)">
+    拖放圖片到這裡
+  </div>
+
+  <div class="card" *ngFor="let it of results">
+    <div class="meta">
+      <strong>{{it.name}}</strong>
+      <small>{{it.sizeKB}} KB · {{it.type}}</small>
+    </div>
+    <div class="actions">
+      <img [src]="it.preview" />
+      <button (click)="copy(it)">複製Base64</button>
+      <button (click)="download(it)">下載.txt</button>
+    </div>
+    <textarea readonly [value]="stripPrefix ? it.base64Only : it.dataURL"></textarea>
+  </div>
